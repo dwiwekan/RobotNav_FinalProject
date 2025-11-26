@@ -1,0 +1,31 @@
+<launch>
+  <arg name="configuration_basename" default="tb3_common.lua"/>
+
+  <param name="use_sim_time" value="true"/>
+
+  <node name="cartographer_node"
+        pkg="cartographer_ros"
+        type="cartographer_node"
+        output="screen"
+        args="
+          -configuration_directory $(find my_cartographer_ros)/config
+          -configuration_basename $(arg configuration_basename)">
+    <remap from="scan" to="/scan"/>
+    <remap from="imu"  to="/imu"/>
+    <remap from="odom" to="/odom"/>
+  </node>
+
+  <node name="cartographer_occupancy_grid_node"
+        pkg="cartographer_ros"
+        type="cartographer_occupancy_grid_node"
+        output="screen">
+    <param name="resolution" value="0.05"/>
+  </node>
+
+  <!-- RViz with analysis layout -->
+  <node name="rviz"
+        pkg="rviz"
+        type="rviz"
+        args="-d $(find my_cartographer_ros)/rviz/cartographer_analysis.rviz"
+        output="screen"/>
+</launch>

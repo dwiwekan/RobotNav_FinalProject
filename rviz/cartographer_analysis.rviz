@@ -1,0 +1,72 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Selection
+    Name: Selection
+  - Class: rviz/Tool Properties
+    Name: Tool Properties
+  - Class: rviz/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+  Tools:
+    - Class: rviz/Interact
+      Hide Inactive Objects: true
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Color: 160; 160; 160
+    - Class: rviz/TF
+      Name: TF
+      Enabled: false
+    - Class: rviz/Map
+      Name: Map
+      Enabled: true
+      Topic: /map
+      Queue Size: 10
+      Alpha: 0.8
+    - Class: rviz/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic: /scan
+      Queue Size: 10
+      Size (m): 0.03
+      Style: Flat Squares
+      Color Transformer: Intensity
+      Autocompute Intensity Bounds: true
+    - Class: rviz/MarkerArray
+      Name: Trajectory
+      Enabled: true
+      Topic: /trajectory_node_list
+      Queue Size: 10
+    - Class: rviz/MarkerArray
+      Name: Submaps
+      Enabled: true
+      Topic: /submap_list
+      Queue Size: 10
+
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 6
+      Pitch: 0.7
+      Yaw: 0.8
+      Target Frame: map
+      Name: Orbit
+
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 800
+  Width: 1200
+  X: 100
+  Y: 50

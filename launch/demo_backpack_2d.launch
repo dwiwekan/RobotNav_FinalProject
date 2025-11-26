@@ -1,0 +1,10 @@
+<launch>
+  <param name="/use_sim_time" value="true" />
+
+  <include file="$(find my_cartographer_ros)/launch/backpack_2d.launch" />
+
+  <node name="rviz" pkg="rviz" type="rviz" required="true"
+      args="-d $(find my_cartographer_ros)/rviz/demo_2d.rviz" />
+  <node name="playbag" pkg="rosbag" type="play"
+      args="--clock -r 10.0 $(arg bag_filename)" />
+</launch>
