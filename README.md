@@ -72,7 +72,7 @@ Run this script to monitor SLAM accuracy against Gazebo ground truth:
 
 ```bash
 source ~/carto_ws/devel/setup.bash
-rosrun my_cartographer_ros loop_closure_drift_complete.py _model_name:=turtlebot3_waffle
+rosrun my_cartographer_ros evaluation.py _model_name:=turtlebot3_waffle
 ```
 
 **Important:** This script will show progress during the run and calculate errors continuously. **Press `Ctrl+C` at the end** (after the rosbag finishes) to see the final results including **ATE RMSE, ATE Max Error, ATE Final, RPE RMSE and RPE Max Error** for both SLAM and Odometry compared to ground truth
