@@ -33,6 +33,7 @@ All settings are controlled in `config/tb3_common.lua` (for easy and medium) and
 mkdir -p ~/carto_ws/src
 cd ~/carto_ws/src
 catkin_create_pkg my_cartographer_ros cartographer_ros roscpp rospy std_msgs tf
+cd my_cartographer_ros
 mkdir config launch rviz
 cd ~/carto_ws
 catkin_make
@@ -41,6 +42,7 @@ source devel/setup.bash
 
 Place your `.lua`, `.launch`, `.rviz`, and `.script` files inside the appropriate folders.
 
+Note : make sure you have build the Noetic Cartographer from the source
 ---
 
 ## 3. How to Run the System
